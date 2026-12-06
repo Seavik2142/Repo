@@ -298,7 +298,7 @@ export function App() {
             <button
               onClick={() => setIsDarkMode((d) => !d)}
               title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 text-xs font-medium transition-colors"
+              className="btn-smooth inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 text-xs font-medium"
             >
               {isDarkMode ? (
                 <>
@@ -317,24 +317,35 @@ export function App() {
               onClick={syncLiveProfile}
               disabled={isSyncing}
               title="Refresh GitHub data"
-              className="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-100 border border-zinc-800 transition-colors"
+              className="btn-smooth p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-100 border border-zinc-800"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-zinc-200' : ''}`} />
             </button>
 
             <button
               onClick={() => setIsReadmeModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-medium transition-colors"
+              className="btn-smooth inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-medium"
             >
               <FileText className="w-3.5 h-3.5 text-zinc-400" />
               <span className="hidden xs:inline sm:inline">README</span>
             </button>
 
             <a
+              href="https://seavik-gamma.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-smooth hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-medium group"
+            >
+              <Globe className="w-3.5 h-3.5 text-sky-400" />
+              <span>Portfolio</span>
+              <ArrowUpRight className="w-3 h-3 text-zinc-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+
+            <a
               href="https://github.com/Seavik2142"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-medium text-xs transition-colors"
+              className="btn-primary-smooth inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-medium text-xs"
             >
               <Github className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">GitHub</span>
@@ -368,7 +379,7 @@ export function App() {
       {/* Main Content */}
       <main className="relative z-10 max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8">
         {/* SECTION 1: EXECUTIVE HERO */}
-        <section id="overview" className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+        <section id="overview" className="animate-section-in grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
           {/* Left Identity Card (8 cols) */}
           <div className="lg:col-span-8 surface-card rounded-2xl p-5 sm:p-9 flex flex-col justify-between">
             <div>
@@ -376,12 +387,12 @@ export function App() {
                 <img
                   src={activeAvatar}
                   alt={user.name}
-                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border border-zinc-800 shrink-0"
+                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border border-zinc-800 shrink-0 transition-transform duration-300 hover:scale-[1.03]"
                 />
 
                 <div>
                   <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-medium mb-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     <span>Available for Machine Learning Engineer & Data Science Roles</span>
                   </div>
 
@@ -415,12 +426,23 @@ export function App() {
               {/* Clean Links Row */}
               <div className="mt-7 flex flex-wrap items-center gap-2.5">
                 <a
+                  href="https://seavik-gamma.vercel.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-primary-smooth inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-sm font-medium group"
+                >
+                  <Globe className="w-4 h-4" />
+                  <span>Live Portfolio</span>
+                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+
+                <a
                   href="https://github.com/Seavik2142"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-sm font-medium transition-colors"
+                  className="btn-smooth inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-sm font-medium group"
                 >
-                  <Github className="w-4 h-4" />
+                  <Github className="w-4 h-4 text-zinc-400 group-hover:text-zinc-100 transition-colors" />
                   <span>GitHub Profile</span>
                 </a>
 
@@ -428,35 +450,25 @@ export function App() {
                   href="https://huggingface.co/Maoseavik"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-sm font-medium transition-colors"
+                  className="btn-smooth inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-sm font-medium group"
                 >
                   <span>Hugging Face</span>
-                  <ArrowUpRight className="w-4 h-4 text-zinc-400" />
+                  <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </a>
 
                 <a
                   href="https://www.linkedin.com/in/mao-seavik-003a0a372"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-sm font-medium transition-colors"
+                  className="btn-smooth inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-sm font-medium group"
                 >
-                  <Linkedin className="w-4 h-4 text-zinc-400" />
+                  <Linkedin className="w-4 h-4 text-zinc-400 group-hover:text-sky-400 transition-colors" />
                   <span>LinkedIn</span>
-                </a>
-
-                <a
-                  href="https://seavik-gamma.vercel.app/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-sm font-medium transition-colors"
-                >
-                  <Globe className="w-4 h-4 text-zinc-400" />
-                  <span>Portfolio</span>
                 </a>
 
                 <button
                   onClick={handleQuickCopyReadme}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-zinc-900/60 hover:bg-zinc-800 text-zinc-300 border border-zinc-800/80 text-sm font-medium transition-colors"
+                  className="btn-smooth inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-zinc-900/60 hover:bg-zinc-800 text-zinc-300 border border-zinc-800/80 text-sm font-medium"
                 >
                   {copiedQuickReadme ? (
                     <>
